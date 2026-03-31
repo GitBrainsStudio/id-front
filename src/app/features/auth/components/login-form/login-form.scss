@@ -1,0 +1,162 @@
+@use 'tokens' as *;
+@use 'mixins/functions' as *;
+@use 'mixins/layout' as *;
+@use 'mixins/media' as *;
+@use 'mixins/animation' as *;
+
+.login-header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+
+  .logo {
+    display: inline-flex;
+    margin-bottom: $spacing-lg;
+    color: $primary;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  h1 {
+    font-size: rem(28);
+    font-weight: 600;
+    background: linear-gradient(135deg, $text-primary, rgba($primary, 0.8));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: $spacing-sm;
+  }
+
+  p {
+    font-size: rem(14);
+    color: $text-muted;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md; // 2rem между полями
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      font-size: rem(13);
+      font-weight: 500;
+      color: $text-secondary;
+      margin-bottom: $spacing-sm;
+
+      svg {
+        color: $primary;
+      }
+    }
+  }
+}
+
+.input {
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  background: $bg-input;
+  border: 1.5px solid $border-light;
+  border-radius: $radius-lg;
+  font-size: rem(15);
+  color: $text-primary;
+  transition: all 0.2s ease;
+
+  &::placeholder {
+    color: rgba($text-muted, 0.5);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $border-hover;
+    background: rgba($bg-input, 0.8);
+    box-shadow: 0 0 0 3px rgba($primary, 0.1);
+  }
+
+  &-error {
+    border-color: $danger;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($danger, 0.1);
+    }
+  }
+}
+
+.submit-btn {
+  width: 100%;
+  padding: $spacing-md $spacing-xl;
+  background: linear-gradient(135deg, $primary, $primary-hover);
+  border: none;
+  border-radius: $radius-lg;
+  font-size: rem(16);
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($primary, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: $spacing-xl;
+  padding-top: $spacing-xl;
+  border-top: 1px solid $border-light;
+
+  p {
+    font-size: rem(13);
+    color: $text-muted;
+
+    a {
+      color: $primary;
+      text-decoration: none;
+      font-weight: 500;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+@mixin transition($property: all, $duration: 0.2s, $easing: ease) {
+  transition: $property $duration $easing;
+}
+
+@mixin hover-lift($amount: 4px) {
+  @include transition(transform);
+
+  &:hover {
+    transform: translateY(-$amount);
+  }
+
+  &:active {
+    transform: translateY(calc($amount / 2));
+  }
+}
+
+@mixin pulse($color: currentColor) {
+  animation: pulse 1.5s ease-in-out infinite;
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba($color, 0.4);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 0 8px rgba($color, 0);
+    }
+  }
+}

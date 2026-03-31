@@ -1,0 +1,62 @@
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px
+) !default;
+
+@mixin min($breakpoint) {
+  $value: map-get($breakpoints, $breakpoint);
+
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` not found in $breakpoints";
+  }
+}
+
+@mixin max($breakpoint) {
+  $value: map-get($breakpoints, $breakpoint);
+
+  @if $value {
+    @media (max-width: calc($value - 1px)) {
+      @content;
+    }
+  }
+}
+
+// Миксин для диапазона
+@mixin between($min, $max) {
+  $min-value: map-get($breakpoints, $min);
+  $max-value: map-get($breakpoints, $max);
+
+  @if $min-value and $max-value {
+    @media (min-width: $min-value) and (max-width: calc($max-value - 1px)) {
+      @content;
+    }
+  }
+}
+
+// Миксин для темной темы
+@mixin dark {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+// Миксин для светлой темы
+@mixin light {
+  @media (prefers-color-scheme: light) {
+    @content;
+  }
+}
+
+// Миксин для print
+@mixin print {
+  @media print {
+    @content;
+  }
+}

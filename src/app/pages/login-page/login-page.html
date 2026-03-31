@@ -1,0 +1,16 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="gradient-orb"></div>
+
+    @if (step() === 'login') {
+    <app-login-form [isLoading]="isLoading()" (sendCode)="onSendCode($event)" />
+    } @if (step() === 'verify') {
+    <app-verify-code-form
+      [email]="tempEmail()"
+      [isLoading]="isLoading()"
+      (verify)="onVerify($event)"
+      (resend)="onResendCode()"
+      (back)="onBackToLogin()" />
+    }
+  </div>
+</div>

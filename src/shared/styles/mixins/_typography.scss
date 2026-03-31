@@ -1,0 +1,63 @@
+// Стиль заголовка
+@mixin heading($level: 1) {
+  $sizes: (
+    1: (
+      font-size: rem(32),
+      line-height: 1.2,
+      weight: 700
+    ),
+    2: (
+      font-size: rem(24),
+      line-height: 1.3,
+      weight: 600
+    ),
+    3: (
+      font-size: rem(20),
+      line-height: 1.4,
+      weight: 600
+    ),
+    4: (
+      font-size: rem(18),
+      line-height: 1.4,
+      weight: 500
+    ),
+    5: (
+      font-size: rem(16),
+      line-height: 1.5,
+      weight: 500
+    ),
+    6: (
+      font-size: rem(14),
+      line-height: 1.5,
+      weight: 500
+    )
+  );
+
+  $size: map-get($sizes, $level);
+
+  font-size: map-get($size, font-size);
+  line-height: map-get($size, line-height);
+  font-weight: map-get($size, weight);
+}
+
+// Усечение текста
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Элегантный текст (letter-spacing для больших заголовков)
+@mixin elegant-text {
+  letter-spacing: -0.02em;
+  font-feature-settings:
+    'ss01' on,
+    'ss02' on;
+}

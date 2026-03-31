@@ -1,0 +1,62 @@
+@use 'tokens' as *;
+@use 'mixins/layout' as *;
+@use 'mixins/media' as *;
+@use 'mixins/animation' as *;
+
+.login-page {
+  min-height: 100vh;
+  @include flex-center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 50%, $bg-secondary, $bg-primary);
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      circle at 30% 40%,
+      rgba($primary, 0.1),
+      transparent 50%
+    );
+    animation: rotate 60s linear infinite;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: $spacing-3xl $spacing-xl;
+  background: $bg-secondary;
+  backdrop-filter: blur(20px);
+  border-radius: $radius-2xl;
+  border: 1px solid $border-light;
+
+  @include max('sm') {
+    margin: $spacing-md;
+    padding: $spacing-xl $spacing-lg;
+  }
+}
+
+.gradient-orb {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba($primary, 0.3), transparent);
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}

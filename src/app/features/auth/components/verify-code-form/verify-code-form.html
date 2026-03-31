@@ -1,0 +1,37 @@
+<div class="verify-header">
+  <button class="back-btn" (click)="onBack()">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M15 18L9 12L15 6"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round" />
+    </svg>
+  </button>
+  <h2>Подтверждение email</h2>
+  <p>Код отправлен на <strong>{{ email() }}</strong></p>
+</div>
+
+<div class="code-inputs">
+  @for (digit of code; track $index) {
+  <input
+    type="text"
+    maxlength="1"
+    [(ngModel)]="code[$index]"
+    (input)="onDigitInput($index, $event)"
+    (keydown)="onKeyDown($index, $event)"
+    class="code-digit" />
+  }
+</div>
+
+<app-submit-button
+  text="Подтвердить"
+  [loading]="isLoading()"
+  [disabled]="!isCodeComplete()"
+  loadingText="Проверка..."
+  [showIcon]="false" />
+
+<button class="resend-btn" (click)="onResend()" [disabled]="countdown() > 0">
+  @if (countdown() > 0) { Отправить повторно через {{ countdown() }}с } @else {
+  Отправить повторно }
+</button>
